@@ -71,7 +71,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* ---------- Section 2 ---------- */
 .s2 { position: relative; height: calc(2634 * var(--u)); background: var(--light); }
 .s2-item { position: absolute; }
-.px { overflow: hidden; }
+.px { overflow: hidden; will-change: transform; }
 .px img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); will-change: transform; }
 .s2-clix    { left: calc(40 * var(--u));   top: calc(60 * var(--u));   width: calc(1143 * var(--u)); }
 .s2-clix .px { height: calc(717 * var(--u)); }

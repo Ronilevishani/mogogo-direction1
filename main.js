@@ -58,11 +58,14 @@
     ticking = false;
     const vh = innerHeight;
     // parallax: image moves up to 10px against the scroll, depending on its position in the viewport
-    pxImgs.forEach(img => {
-      const r = img.parentElement.getBoundingClientRect();
-      if (r.bottom < -50 || r.top > vh + 50) return;
+    pxImgs.forEach((img, i) => {
+      const box = img.parentElement;
+      const r = box.parentElement.getBoundingClientRect();
       const p = clamp(((r.top + r.height / 2) - vh / 2) / (vh / 2 + r.height / 2), -1, 1);
-      img.style.transform = `translate3d(0, ${(p * 10).toFixed(2)}px, 0) scale(1.04)`;
+      const dir = i % 2 ? -1 : 1;
+      // the image box itself moves up to 10px on the Y axis, the photo inside drifts the other way
+      box.style.transform = `translate3d(0, ${(p * 10 * dir).toFixed(2)}px, 0)`;
+      img.style.transform = `translate3d(0, ${(-p * 10 * dir).toFixed(2)}px, 0) scale(1.04)`;
     });
     // sustainability: text is sticky, images scroll in one after another and lock into place
     const travel = vh * (mobile() ? 2.2 : 2.4);
