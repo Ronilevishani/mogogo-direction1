@@ -136,7 +136,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .cat { position: relative; height: calc(1080 * var(--u)); background: var(--dark); color: var(--light); }
 .cat .sec-title { left: calc(40 * var(--u)); top: calc(30 * var(--u)); }
 .cat .sec-btn { top: calc(49 * var(--u)); }
-.cat-vline { position: absolute; left: calc(718 * var(--u)); top: calc(30 * var(--u)); height: calc(981 * var(--u)); border-left: 1px solid var(--light); }
+.cat-vline { position: absolute; left: calc(718 * var(--u)); top: calc(30 * var(--u)); height: calc(981 * var(--u)); border-left: 1px solid rgba(226,226,223,.6); }
 .cat-list { position: absolute; left: 0; top: calc(255 * var(--u)); width: calc(718 * var(--u)); }
 .cat-list li { display: flex; align-items: center; padding-left: calc(40 * var(--u)); height: calc(57 * var(--u)); margin: 0; position: relative; cursor: pointer;
   font-family: var(--ev); font-weight: 300; font-size: calc(50 * var(--u)); line-height: 1; letter-spacing: -.05em; color: var(--grey); transition: color .25s ease; }
