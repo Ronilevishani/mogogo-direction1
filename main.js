@@ -192,4 +192,53 @@
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
   frame();
+
+  // Header: hides on scroll down from section 2 on, returns (no background) after a small scroll up.
+  {
+    const hero = $('.hero'); let lastY = scrollY, upBy = 0;
+    // brightness under the header: photos are sampled (small cached copy), elsewhere the background colour
+    const cache = new Map(), cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
+    const imgData = img => {
+      if (cache.has(img)) return cache.get(img);
+      let d = null;
+      try { cv.width = 64; cv.height = 64; cx.drawImage(img, 0, 0, 64, 64); d = cx.getImageData(0, 0, 64, 64).data; } catch (e) {}
+      cache.set(img, d); return d;
+    };
+    const lum = (r, g, b) => (.2126 * r + .7152 * g + .0722 * b) / 255;
+    const under = (x, y) => {
+      for (const e of document.elementsFromPoint(x, y)) {
+        if (navwrap.contains(e)) continue;
+        if (e.tagName === 'IMG' && e.complete && e.naturalWidth) {
+          const d = imgData(e), r = e.getBoundingClientRect();
+          if (!d) continue;
+          // object-fit: cover mapping
+          const s = Math.max(r.width / e.naturalWidth, r.height / e.naturalHeight);
+          const u = ((x - r.left - (r.width - e.naturalWidth * s) / 2) / (e.naturalWidth * s));
+          const v = ((y - r.top - (r.height - e.naturalHeight * s) / 2) / (e.naturalHeight * s));
+          const i = (Math.min(63, Math.max(0, v * 64 | 0)) * 64 + Math.min(63, Math.max(0, u * 64 | 0))) * 4;
+          let L = lum(d[i], d[i + 1], d[i + 2]);
+          if (e.closest('.coll')) L *= .7; // the 30% black over the collections photo
+          return L;
+        }
+        const m = getComputedStyle(e).backgroundColor.match(/[\d.]+/g);
+        if (m && (m[3] === undefined || +m[3] > .5)) return lum(+m[0], +m[1], +m[2]);
+      }
+      return 1;
+    };
+    const tone = () => {
+      const xs = [.05, .15, .25, .35, .65, .75, .85, .95].map(f => f * innerWidth);
+      const avg = xs.reduce((a, x) => a + under(x, 40), 0) / xs.length;
+      navwrap.classList.toggle('on-dark', avg < .5);
+    };
+    addEventListener('scroll', () => {
+      const y = scrollY, d = y - lastY; lastY = y;
+      upBy = d < 0 ? upBy - d : 0;
+      const past = y > hero.offsetHeight - 10;
+      navwrap.classList.toggle('is-float', past);
+      if (mega.classList.contains('open') || mega.classList.contains('is-open') || $('#menu-toggle')?.getAttribute('aria-expanded') === 'true') return tone();
+      if (!past || upBy > 12) navwrap.classList.remove('is-hidden');
+      else if (d > 0) navwrap.classList.add('is-hidden');
+      tone();
+    }, { passive: true });
+  }
 })();
