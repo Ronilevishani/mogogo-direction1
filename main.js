@@ -109,7 +109,8 @@
   const setMegaImg = key => {
     const im = megaImgs[key] || megaImgs.default;
     Object.values(megaImgs).forEach(x => x.classList.toggle('on', x === im));
-    megaCap.innerHTML = im === megaImgs.default ? defCap : `[ <span style="color:${im.dataset.col}">\u25CF</span> ${im.dataset.name} Collection ]`;
+    megaCap.innerHTML = im === megaImgs.default ? defCap : `[ ${im.dataset.name} Collection ]`;
+    megaImg.style.setProperty('--mc', im === megaImgs.default ? '#ecb64d' : im.dataset.col);
   };
   $$('.mega-coll a').forEach(a => {
     const key = keyOf(a.textContent);

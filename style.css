@@ -49,18 +49,20 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .mega { position: absolute; left: 0; right: 0; top: calc(110 * var(--u)); height: calc(508 * var(--u)); background: #e2e2dd; border-top: 1px solid rgba(60,60,56,.25);
   opacity: 0; transform: translateY(calc(-12 * var(--u))); pointer-events: none; visibility: hidden; transition: opacity .3s ease-out, transform .3s ease-out, visibility 0s .3s; }
 .mega.open { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition: opacity .3s ease-out, transform .3s ease-out, visibility 0s; }
-.mega h3 { font-family: var(--ev); font-weight: 300; font-size: calc(30 * var(--u)); line-height: 1.2; letter-spacing: -.05em; margin-bottom: calc(20 * var(--u)); }
+.mega h3 { font-family: var(--ev); font-weight: 300; font-size: calc(30 * var(--u)); line-height: 1.2; letter-spacing: -.05em; margin-bottom: calc(30 * var(--u)); }
 .mega li { font-family: var(--av); font-weight: 500; font-size: calc(18 * var(--u)); line-height: 1; letter-spacing: -.01em; margin-bottom: calc(15 * var(--u)); }
 .mega li a:hover, .mega li a.u { text-decoration: underline; text-underline-offset: 3px; }
 .mega-col { position: absolute; top: calc(28 * var(--u)); }
 .mega-cat { left: calc(39 * var(--u)); }
-.mega-types { left: calc(274 * var(--u)); top: calc(84 * var(--u)); }
-.mega-coll { left: calc(741 * var(--u)); }
-.mega-line { position: absolute; left: calc(717 * var(--u)); top: calc(19 * var(--u)); height: calc(469 * var(--u)); width: 0; border-left: .5px solid var(--dark); }
+.mega-types { left: calc(274 * var(--u)); top: calc(94 * var(--u)); }
+.mega-coll { left: calc(761 * var(--u)); }
+.mega-line { position: absolute; left: calc(715 * var(--u)); top: calc(19 * var(--u)); height: calc(469 * var(--u)); width: 0; border-left: .5px solid var(--dark); }
 .mega-fig { position: absolute; left: calc(1202 * var(--u)); top: calc(27 * var(--u)); width: calc(678 * var(--u)); }
 .mega-img { position: relative; height: calc(415 * var(--u)); overflow: hidden; }
 .mega-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s ease; }
 .mega-img img.on { opacity: 1; }
+/* colour bar along the bottom of the image, in the collection colour */
+.mega-img::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(10 * var(--u)); background: var(--mc, #ecb64d); z-index: 1; transition: background .35s ease; }
 /* sub-categories appear only while a category is hovered */
 .mega-types { opacity: 0; visibility: hidden; transform: translateX(calc(-8 * var(--u))); transition: opacity .25s ease, transform .25s ease, visibility 0s .25s; }
 .mega-types.show { opacity: 1; visibility: visible; transform: none; transition: opacity .25s ease, transform .25s ease, visibility 0s; }
