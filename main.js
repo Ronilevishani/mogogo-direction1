@@ -22,10 +22,15 @@
 
   /* ---------- Collections: looping cards + background follows hovered card ---------- */
   const C = [
-    ['CANVAS', '#f79e8e', 'canvas'], ['CLIX', '#9ebad5', 'clix'],
-    ['POLO', '#731412', 'polo', 'Elegant and practical, the Polo Collection’s unique folding buffet table sets up, moves, and stores with ease.'],
-    ['SHEILD', '#f16b41', 'sheild'], ['SYSTEM', '#b9975b', 'system'], ['ROLLIN’', '#6f8f72', 'rollin'],
-    ['X-TRAY', '#5d6f8f', 'xtray'], ['MOBY', '#c98fb8', 'moby'], ['GRABIT', '#d9a93f', 'grabit']
+    ['CANVAS', '#f79e8e', 'canvas', 'Side tables and stations with a soft, crafted look, made to sit easily in lobbies, lounges and suites.'],
+    ['CLIX', '#9ebad5', 'clix', 'Modular shelving that clicks together in minutes, shaping buffets and displays around any space.'],
+    ['POLO', '#731412', 'polo', 'Elegant and practical, the Polo Collection\u2019s unique folding buffet table sets up, moves, and stores with ease.'],
+    ['SHEILD', '#f16b41', 'sheild', 'Protective covers and sneeze guards that keep food safe without hiding the presentation.'],
+    ['SYSTEM', '#b9975b', 'system', 'A modular base of frames and tops that builds into stations, bars and counters as the venue needs.'],
+    ['ROLLIN\u2019', '#6f8f72', 'rollin', 'Mobile carts and trolleys that bring service to the guest, from breakfast to late-night bars.'],
+    ['X-TRAY', '#5d6f8f', 'xtray', 'Layered trays and risers that add height and rhythm to every buffet line.'],
+    ['MOBY', '#c98fb8', 'moby', 'Compact mobile units that move between rooms and terraces, ready to serve wherever the day goes.'],
+    ['GRABIT', '#d9a93f', 'grabit', 'Grab-and-go displays for quick, self-service moments in lobbies, offices and caf\u00e9s.']
   ];
   const bgWrap = $('#coll-bg'), track = $('#track');
   const bgs = {};
@@ -36,7 +41,7 @@
     const c = document.createElement('article'); c.className = 'card'; if (r) c.setAttribute('aria-hidden', 'true');
     c.innerHTML = `<h3><i style="color:${col}">●</i> ${n}</h3><img class="thumb" src="assets/card-${k}.jpg" alt="">${desc ? `<p class="desc">${desc}</p>` : ''}<a class="view" href="#" ${r ? 'tabindex="-1"' : ''}>View Collection</a>`;
     c.addEventListener('mouseenter', () => setBg(k));
-    c.addEventListener('click', () => setBg(k));
+    c.addEventListener('click', () => { setBg(k); if (mobile()) $$('.card').forEach(x => x.classList.toggle('on', x === c)); });
     track.appendChild(c);
   });
 
