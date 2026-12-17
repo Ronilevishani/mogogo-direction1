@@ -104,7 +104,7 @@
       img.style.transform = `translate3d(0, ${(p * 32 * k).toFixed(2)}px, 0) scale(1.14)`;
     });
     // sustainability: text is sticky, images scroll in one after another and lock into place
-    const travel = vh * (mobile() ? 2.2 : 2.4);
+    const travel = vh;
     const progress = clamp((-wrap.getBoundingClientRect().top) / travel);
     susImgs.forEach((img, i) => {
       // each image fades into its place once the scroll reaches its turn (and fades out again when scrolling back)
