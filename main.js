@@ -108,7 +108,6 @@
     const progress = clamp((-wrap.getBoundingClientRect().top) / travel);
     susImgs.forEach((img, i) => {
       // each image fades into its place once the scroll reaches its turn (and fades out again when scrolling back)
-      img.classList.toggle('in', progress > 0.02); img.style.transitionDelay = (i * 0.12) + 's';
     });
     susProgress = progress;
     kickSus();
@@ -117,6 +116,11 @@
   /* gentle parallax in every direction for the sustainability images:
      desktop follows the mouse, touch screens drift with the scroll; each image has its own depth */
   const enterY = susImgs.map(() => 0);
+  // the images fade in together as soon as the section enters the screen (not tied to scroll progress)
+  susImgs.forEach((img, i) => { img.style.transitionDelay = (i * 0.12) + 's'; });
+  new IntersectionObserver((entries, obs) => {
+    if (entries.some(e => e.isIntersecting)) { susImgs.forEach(img => img.classList.add('in')); obs.disconnect(); }
+  }, { threshold: 0.35 }).observe($('#sustainability'));
   const depth = [[-10, -7], [12, -9], [-6, 10], [11, 11], [-8, 12]]; // px at the edge of the screen, per image (x, y)
   let susProgress = 0, tx = 0, ty = 0, cx = 0, cy = 0, susRaf = 0;
   const susEl = $('#sustainability');
