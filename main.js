@@ -50,8 +50,20 @@
 
   /* ---------- Mega menu: sub-categories on category hover, image follows hovered collection ---------- */
   const types = $('#mega-types'), catLinks = $$('.mega-cat a');
+  // sub-categories of each category (content from the Figma frame "mega menu categories and sub")
+  const SUB = {
+    'Banquet': ['Buffet Tables', 'Buffet Stations', 'Live Cooking Stations', 'Coffee Stations', 'Dessert Stations', 'Bars & Back Bars'],
+    'Outdoor': ['Beverage Stations', 'Buffet Stations', 'Bars & Back Bars', 'Gelato Carts', 'Cocktail Carts'],
+    'Lobby & Lounge': ['Welcome Stations', 'Coffee Corner', 'Grab & Go', 'Beverage Stations', 'Service Carts'],
+    'Meeting Rooms': ['Coffee Stations', 'Snack Station', 'Mini Buffet', 'Service Carts'],
+    'Cruise': ['Bars & Back Bars', 'Room Service Cart', 'Butler Cart', 'Buffet Stations', 'Cocktail Carts'],
+    'Restaurant': ['Service Carts', 'Trays & Raisers', 'Dessert Display', 'Beverage Service'],
+    'Bar': ['Mobile Bars & Back Bars', 'Cocktail Stations', 'Champagne & Wine', 'Ice Bins', 'Bar Tables'],
+  };
+  const typesUl = types.querySelector('ul');
+  const fillTypes = a => { typesUl.innerHTML = ''; (SUB[a.textContent.trim()] || []).forEach(t => { const li = document.createElement('li'), l = document.createElement('a'); l.href = '#'; l.textContent = t; li.append(l); typesUl.append(li); }); };
   let hideT;
-  const showTypes = a => { clearTimeout(hideT); types.classList.add('show'); catLinks.forEach(x => x.classList.toggle('u', x === a)); };
+  const showTypes = a => { clearTimeout(hideT); fillTypes(a); types.classList.add('show'); catLinks.forEach(x => x.classList.toggle('u', x === a)); };
   const hideTypes = () => { hideT = setTimeout(() => { types.classList.remove('show'); catLinks.forEach(x => x.classList.remove('u')); }, 120); };
   catLinks.forEach(a => { a.addEventListener('mouseenter', () => showTypes(a)); a.addEventListener('focus', () => showTypes(a)); a.addEventListener('mouseleave', hideTypes); });
   types.addEventListener('mouseenter', () => clearTimeout(hideT));
