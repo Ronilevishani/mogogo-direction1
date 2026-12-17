@@ -65,10 +65,10 @@
       const r = fig.getBoundingClientRect();
       const top = r.top - (parseFloat(fig.dataset.py) || 0);
       const p = clamp(((top + r.height / 2) - vh / 2) / (vh / 2 + r.height / 2), -1, 1);
-      const amp = [28, 48, 38, 32][i] * k;
+      const amp = [45, 75, 60, 50][i] * k;
       const y = p * amp; fig.dataset.py = y;
       fig.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
-      img.style.transform = `translate3d(0, ${(p * 18 * k).toFixed(2)}px, 0) scale(1.1)`;
+      img.style.transform = `translate3d(0, ${(p * 26 * k).toFixed(2)}px, 0) scale(1.14)`;
     });
     // sustainability: text is sticky, images scroll in one after another and lock into place
     const travel = vh * (mobile() ? 2.2 : 2.4);
