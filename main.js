@@ -1,0 +1,79 @@
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const mobile = () => matchMedia('(max-width: 899px)').matches;
+
+  /* ---------- Mega menu: opens on hover over Products ---------- */
+  const navwrap = $('#navwrap'), mega = $('#mega'), prod = $('#products-link');
+  const setMega = open => { mega.classList.toggle('open', open); mega.setAttribute('aria-hidden', !open); prod.setAttribute('aria-expanded', open); };
+  prod.addEventListener('mouseenter', () => { if (!mobile()) setMega(true); });
+  prod.addEventListener('focus', () => { if (!mobile()) setMega(true); });
+  prod.addEventListener('click', e => { e.preventDefault(); if (!mobile()) setMega(!mega.classList.contains('open')); });
+  navwrap.addEventListener('mouseleave', () => setMega(false));
+  $$('.header .nav-link').forEach(l => { if (l !== prod) l.addEventListener('mouseenter', () => setMega(false)); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { setMega(false); setMobile(false); } });
+
+  /* ---------- Mobile menu ---------- */
+  const mm = $('#mobile-menu'), tog = $('#menu-toggle');
+  const setMobile = open => { mm.classList.toggle('open', open); mm.setAttribute('aria-hidden', !open); tog.setAttribute('aria-expanded', open); tog.textContent = open ? 'Close' : 'Menu'; };
+  tog.addEventListener('click', () => setMobile(!mm.classList.contains('open')));
+  $('#mm-products').addEventListener('click', e => { const s = $('#mm-sub'); const o = !s.classList.contains('open'); s.classList.toggle('open', o); e.currentTarget.setAttribute('aria-expanded', o); });
+  $$('#mobile-menu a').forEach(a => a.addEventListener('click', () => setMobile(false)));
+
+  /* ---------- Collections: looping cards + background follows hovered card ---------- */
+  const C = [
+    ['CANVAS', '#f79e8e', 'canvas'], ['CLIX', '#9ebad5', 'clix'],
+    ['POLO', '#731412', 'polo', 'Elegant and practical, the Polo Collection’s unique folding buffet table sets up, moves, and stores with ease.'],
+    ['SHEILD', '#f16b41', 'sheild'], ['SYSTEM', '#b9975b', 'system'], ['ROLLIN’', '#6f8f72', 'rollin'],
+    ['X-TRAY', '#5d6f8f', 'xtray'], ['MOBY', '#c98fb8', 'moby'], ['GRABIT', '#d9a93f', 'grabit']
+  ];
+  const bgWrap = $('#coll-bg'), track = $('#track');
+  const bgs = {};
+  C.forEach(([n, , k]) => { const d = document.createElement('div'); d.className = 'bg'; d.style.backgroundImage = `url(assets/card-${k}.jpg)`; bgWrap.appendChild(d); bgs[k] = d; });
+  const setBg = k => Object.entries(bgs).forEach(([key, el]) => el.classList.toggle('on', key === k));
+  setBg('polo');
+  for (let r = 0; r < 2; r++) C.forEach(([n, col, k, desc]) => {
+    const c = document.createElement('article'); c.className = 'card'; if (r) c.setAttribute('aria-hidden', 'true');
+    c.innerHTML = `<h3><i style="color:${col}">●</i> ${n}</h3><img class="thumb" src="assets/card-${k}.jpg" alt="">${desc ? `<p class="desc">${desc}</p>` : ''}<a class="view" href="#" ${r ? 'tabindex="-1"' : ''}>View Collection</a>`;
+    c.addEventListener('mouseenter', () => setBg(k));
+    c.addEventListener('click', () => setBg(k));
+    track.appendChild(c);
+  });
+
+  /* ---------- Categories: image follows hovered item ---------- */
+  const catImg = $('#cat-img'), items = $$('#cat-list li');
+  const imgs = {};
+  items.forEach(li => { const k = li.dataset.img; const im = new Image(); im.src = `assets/cat-${k}.jpg`; im.alt = li.textContent; catImg.appendChild(im); imgs[k] = im; });
+  const setCat = li => { items.forEach(x => x.classList.toggle('active', x === li)); Object.entries(imgs).forEach(([k, im]) => im.classList.toggle('on', k === li.dataset.img)); };
+  items.forEach(li => { li.addEventListener('mouseenter', () => setCat(li)); li.addEventListener('click', () => setCat(li)); });
+  setCat(items[0]);
+
+  /* ---------- Scroll: subtle parallax (≤10px) + sustainability images ---------- */
+  const pxImgs = $$('.px img');
+  const wrap = $('#sus-wrap'), susImgs = $$('.sus-img');
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  let ticking = false;
+  function frame() {
+    ticking = false;
+    const vh = innerHeight;
+    // parallax: image moves up to 10px against the scroll, depending on its position in the viewport
+    pxImgs.forEach(img => {
+      const r = img.parentElement.getBoundingClientRect();
+      if (r.bottom < -50 || r.top > vh + 50) return;
+      const p = clamp(((r.top + r.height / 2) - vh / 2) / (vh / 2 + r.height / 2), -1, 1);
+      img.style.transform = `translate3d(0, ${(p * 10).toFixed(2)}px, 0) scale(1.04)`;
+    });
+    // sustainability: text is sticky, images scroll in one after another and lock into place
+    const travel = vh * (mobile() ? 2.2 : 2.4);
+    const progress = clamp((-wrap.getBoundingClientRect().top) / travel);
+    susImgs.forEach((img, i) => {
+      const t = ease(clamp((progress - i * 0.16) / 0.3));
+      img.style.transform = `translate3d(0, ${((1 - t) * vh * 1.1).toFixed(1)}px, 0)`;
+    });
+  }
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  frame();
+})();
