@@ -108,6 +108,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .coll-bg, .coll-bg .bg { position: absolute; inset: 0; }
 .coll-bg .bg { background-size: cover; background-position: center; opacity: 0; transition: opacity .6s ease; }
 .coll-bg .bg.on { opacity: 1; }
+/* constant 30% black over the background photo */
+.coll-bg::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.3); pointer-events: none; }
 .coll-shade { position: absolute; inset: 0; background: rgba(0,0,0,.3); }
 .marquee { cursor: grab; position: absolute; left: 0; right: 0; top: calc(273 * var(--u)); height: calc(653 * var(--cu)); z-index: 2; }
 .track { display: flex; gap: calc(18 * var(--cu)); width: max-content; margin-left: calc(-39 * var(--cu)); will-change: transform; user-select: none; }
