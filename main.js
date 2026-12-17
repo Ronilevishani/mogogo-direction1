@@ -108,7 +108,7 @@
     const progress = clamp((-wrap.getBoundingClientRect().top) / travel);
     susImgs.forEach((img, i) => {
       // each image fades into its place once the scroll reaches its turn (and fades out again when scrolling back)
-      img.classList.toggle('in', progress > 0.04 + i * 0.16);
+      img.classList.toggle('in', progress > 0.02); img.style.transitionDelay = (i * 0.12) + 's';
     });
     susProgress = progress;
     kickSus();
