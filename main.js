@@ -51,6 +51,36 @@
     track.appendChild(c);
   });
 
+  /* marquee: moves on its own; stops while the pointer is over it, and can then be scrolled sideways
+     (trackpad swipe / shift+wheel / drag). Leaving it lets the loop carry on from where it is. */
+  {
+    const marquee = track.parentElement;
+    let x = 0, held = false, last = performance.now(), loop = 1;
+    const measure = () => { const cs = track.children; loop = cs[C.length].offsetLeft - cs[0].offsetLeft || 1; };
+    const wrapX = () => { x = ((x % loop) - loop) % loop; };
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    measure(); addEventListener('resize', measure);
+    marquee.addEventListener('mouseenter', () => { held = true; });
+    marquee.addEventListener('mouseleave', () => { held = false; });
+    marquee.addEventListener('wheel', e => {
+      const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+      if (!dx) return;
+      e.preventDefault(); x -= dx; wrapX();
+    }, { passive: false });
+    let drag = null;
+    marquee.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button) return; drag = { sx: e.clientX, x0: x, moved: false }; held = true; });
+    addEventListener('pointermove', e => { if (!drag) return; const d = e.clientX - drag.sx; if (Math.abs(d) > 4) drag.moved = true; x = drag.x0 + d; wrapX(); });
+    addEventListener('pointerup', e => { if (!drag) return; if (e.pointerType !== 'mouse') held = false; drag = null; });
+    marquee.addEventListener('click', e => { if (drag && drag.moved) e.preventDefault(); }, true);
+    marquee.style.touchAction = 'pan-y';
+    (function tick(now) {
+      const dt = Math.min(now - last, 64); last = now;
+      if (!held && !still) { x -= loop / 36000 * dt; wrapX(); }
+      track.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
+      requestAnimationFrame(tick);
+    })(last);
+  }
+
   /* ---------- Mega menu: sub-categories on category hover, image follows hovered collection ---------- */
   const types = $('#mega-types'), catLinks = $$('.mega-cat a');
   // sub-categories of each category (content from the Figma frame "mega menu categories and sub")

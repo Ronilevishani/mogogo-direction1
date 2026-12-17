@@ -109,10 +109,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .coll-bg .bg { background-size: cover; background-position: center; opacity: 0; transition: opacity .6s ease; }
 .coll-bg .bg.on { opacity: 1; }
 .coll-shade { position: absolute; inset: 0; background: rgba(0,0,0,.3); }
-.marquee { position: absolute; left: 0; right: 0; top: calc(273 * var(--u)); height: calc(653 * var(--cu)); z-index: 2; }
-.track { display: flex; gap: calc(18 * var(--cu)); width: max-content; margin-left: calc(-39 * var(--cu)); animation: slide 36s linear infinite; }
-.track:hover, .track:has(.card.on) { animation-play-state: paused; }
-@keyframes slide { to { transform: translateX(calc(-9 * 504 * var(--cu))); } }
+.marquee { cursor: grab; position: absolute; left: 0; right: 0; top: calc(273 * var(--u)); height: calc(653 * var(--cu)); z-index: 2; }
+.track { display: flex; gap: calc(18 * var(--cu)); width: max-content; margin-left: calc(-39 * var(--cu)); will-change: transform; user-select: none; }
 .card { position: relative; flex: none; width: calc(486 * var(--cu)); height: calc(653 * var(--cu)); border-radius: calc(7.16 * var(--cu)); overflow: hidden; background: rgba(255,255,255,.5);
   -webkit-backdrop-filter: blur(calc(55 * var(--cu))); backdrop-filter: blur(calc(55 * var(--cu))); text-align: center; cursor: pointer;
   transition: background-color .35s ease, color .35s ease; }
@@ -285,6 +283,5 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .track { animation: none; }
   .sus-img { transform: none !important; transition: opacity .6s; scale: 1; filter: none; clip-path: none; }
 }
