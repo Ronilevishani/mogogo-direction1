@@ -120,7 +120,7 @@
   susImgs.forEach((img, i) => { img.style.transitionDelay = (0.25 + i * 0.08) + 's'; });
   new IntersectionObserver((entries, obs) => {
     if (entries.some(e => e.isIntersecting)) { susImgs.forEach(img => img.classList.add('in')); obs.disconnect(); }
-  }, { threshold: 0.85 }).observe($('#sustainability'));
+  }, { threshold: 0.5 }).observe($('#sustainability'));
   const depth = [[-4, -3], [5, -4], [-3, 4], [4, 4], [-3, 5]]; // px at the edge of the screen, per image (x, y)
   let susProgress = 0, tx = 0, ty = 0, cx = 0, cy = 0, susRaf = 0;
   const susEl = $('#sustainability');
