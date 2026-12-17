@@ -107,8 +107,8 @@
     const travel = vh * (mobile() ? 2.2 : 2.4);
     const progress = clamp((-wrap.getBoundingClientRect().top) / travel);
     susImgs.forEach((img, i) => {
-      const t = ease(clamp((progress - i * 0.16) / 0.3));
-      enterY[i] = (1 - t) * vh * 1.1;
+      // each image fades into its place once the scroll reaches its turn (and fades out again when scrolling back)
+      img.classList.toggle('in', progress > 0.04 + i * 0.16);
     });
     susProgress = progress;
     kickSus();
@@ -116,7 +116,7 @@
 
   /* gentle parallax in every direction for the sustainability images:
      desktop follows the mouse, touch screens drift with the scroll; each image has its own depth */
-  const enterY = susImgs.map(() => innerHeight * 1.1);
+  const enterY = susImgs.map(() => 0);
   const depth = [[-10, -7], [12, -9], [-6, 10], [11, 11], [-8, 12]]; // px at the edge of the screen, per image (x, y)
   let susProgress = 0, tx = 0, ty = 0, cx = 0, cy = 0, susRaf = 0;
   const susEl = $('#sustainability');
