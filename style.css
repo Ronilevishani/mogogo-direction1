@@ -32,7 +32,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .btn:hover, .btn:focus-visible { background: var(--hover); color: var(--light); }
 
 /* ---------- Hero + header ---------- */
-.hero { position: relative; height: max(100vh, calc(720 * var(--u))); min-height: calc(640 * var(--u)); background: var(--light); }
+.hero { position: relative; height: 100vh; height: 100svh; background: var(--light); }
 .navwrap { position: absolute; inset: 0 0 auto 0; z-index: 50; }
 .header { position: relative; height: calc(110 * var(--u)); padding: calc(40 * var(--u)) calc(40 * var(--u)) 0; display: flex; justify-content: space-between; align-items: flex-start; background: var(--light); }
 .nav-left, .nav-right { display: flex; align-items: center; height: calc(30 * var(--u)); gap: calc(30 * var(--u)); }
@@ -219,7 +219,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .mm-h { font-family: var(--ev); font-weight: 300; font-size: 22px; letter-spacing: -.05em; margin: 8px 0 4px; break-after: avoid; }
   .mm-small { display: flex; gap: 22px; margin-top: 28px; font-size: 16px; font-weight: 500; }
 
-  .hero { height: 100svh; min-height: 560px; }
+  .hero { height: 100svh; }
   .wordmark { left: 20px; right: 20px; width: auto; top: 96px; }
   .hero-text { left: 20px; right: 20px; width: auto; bottom: 82px; font-size: 26px; }
   .hero-btn { right: auto; left: 20px; bottom: 32px; }
