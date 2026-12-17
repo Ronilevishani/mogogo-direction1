@@ -118,7 +118,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   transition: background-color .35s ease, color .35s ease; }
 /* hover: the card fills with its collection colour at 100% */
 .card:hover, .card.on { background: var(--c); }
-.card.dark:hover, .card.dark.on { color: var(--light); }
+/* text on the coloured card: white or near-black, whichever reads better (WCAG contrast >= 4.5) */
+.card:hover, .card.on { color: var(--fg); }
+.card:hover .view, .card.on .view { color: inherit; }
 .card h3 { position: absolute; left: 0; right: 0; top: calc(136 * var(--cu)); height: calc(65 * var(--cu)); display: flex; justify-content: center; align-items: baseline; white-space: nowrap;
   font-family: var(--ev); font-weight: 300; font-size: calc(50 * var(--cu)); line-height: 1.2; letter-spacing: -.05em; }
 .card h3 i { font-style: normal; font-size: calc(65 * var(--cu)); line-height: 1; }

@@ -37,9 +37,14 @@
   C.forEach(([n, , k]) => { const d = document.createElement('div'); d.className = 'bg'; d.style.backgroundImage = `url(assets/card-${k}.jpg)`; bgWrap.appendChild(d); bgs[k] = d; });
   const setBg = k => Object.entries(bgs).forEach(([key, el]) => el.classList.toggle('on', key === k));
   setBg('polo');
+  // pick the readable text colour for a card colour by WCAG contrast ratio
+  const lumOf = h => [1, 3, 5].map(j => { const v = parseInt(h.substr(j, 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((a, v, j) => a + v * [0.2126, 0.7152, 0.0722][j], 0);
+  const ratio = (a, b) => { const x = lumOf(a), y = lumOf(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const fgFor = bg => ratio(bg, '#ffffff') >= ratio(bg, '#1e1e1c') ? '#ffffff' : '#1e1e1c';
   for (let r = 0; r < 2; r++) C.forEach(([n, col, k, desc]) => {
     const c = document.createElement('article'); c.className = 'card'; if (r) c.setAttribute('aria-hidden', 'true');
     c.style.setProperty('--c', col);
+    c.style.setProperty('--fg', fgFor(col));
     c.innerHTML = `<h3>${n}</h3><img class="thumb" src="assets/card-${k}.jpg" alt="">${desc ? `<p class="desc">${desc}</p>` : ''}<a class="view" href="#" ${r ? 'tabindex="-1"' : ''}>View Collection</a>`;
     c.addEventListener('mouseenter', () => setBg(k));
     c.addEventListener('click', () => { setBg(k); if (mobile()) $$('.card').forEach(x => x.classList.toggle('on', x === c)); });
