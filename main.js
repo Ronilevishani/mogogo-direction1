@@ -98,10 +98,10 @@
       const r = fig.getBoundingClientRect();
       const top = r.top - (parseFloat(fig.dataset.py) || 0);
       const p = clamp(((top + r.height / 2) - vh / 2) / (vh / 2 + r.height / 2), -1, 1);
-      const amp = [45, 75, 60, 50][i] * k;
+      const amp = [56, 94, 75, 62][i] * k;
       const y = p * amp; fig.dataset.py = y;
       fig.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
-      img.style.transform = `translate3d(0, ${(p * 26 * k).toFixed(2)}px, 0) scale(1.14)`;
+      img.style.transform = `translate3d(0, ${(p * 32 * k).toFixed(2)}px, 0) scale(1.14)`;
     });
     // sustainability: text is sticky, images scroll in one after another and lock into place
     const travel = vh * (mobile() ? 2.2 : 2.4);
@@ -121,7 +121,7 @@
   new IntersectionObserver((entries, obs) => {
     if (entries.some(e => e.isIntersecting)) { susImgs.forEach(img => img.classList.add('in')); obs.disconnect(); }
   }, { threshold: 0.85 }).observe($('#sustainability'));
-  const depth = [[-10, -7], [12, -9], [-6, 10], [11, 11], [-8, 12]]; // px at the edge of the screen, per image (x, y)
+  const depth = [[-4, -3], [5, -4], [-3, 4], [4, 4], [-3, 5]]; // px at the edge of the screen, per image (x, y)
   let susProgress = 0, tx = 0, ty = 0, cx = 0, cy = 0, susRaf = 0;
   const susEl = $('#sustainability');
   const susVisible = () => { const r = wrap.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
