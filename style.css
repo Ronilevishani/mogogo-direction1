@@ -64,7 +64,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 .wordmark { position: absolute; left: calc(46 * var(--u)); top: calc(148 * var(--u)); width: calc(1827 * var(--u)); }
 .wordmark img { width: 100%; height: auto; }
-.hero-text { position: absolute; left: calc(41 * var(--u)); bottom: calc(58 * var(--u)); width: calc(929 * var(--u));
+.hero-text { position: absolute; left: calc(41 * var(--u)); bottom: calc(58 * var(--u)); width: calc(909 * var(--u));
   font-family: var(--ev); font-weight: 300; font-size: calc(40 * var(--u)); line-height: 1.2; letter-spacing: -.05em; }
 .hero-btn { position: absolute; right: calc(40 * var(--u)); bottom: calc(58 * var(--u)); }
 
@@ -175,10 +175,14 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .foot-logo { width: calc(194 * var(--u)); height: calc(175.5 * var(--u)); }
 .foot-bottom p { font-size: calc(18 * var(--u)); line-height: 1.3; }
 .mobile-menu { display: none; }
+/* paragraphs break exactly where they break in the Figma design */
+.lines { white-space: nowrap; }
 
 /* ================= MOBILE ================= */
 @media (max-width: 899px) {
   :root { --u: 1px; --cu: .58px; --foot-h: auto; }
+  .lines { white-space: normal; }
+  .lb { display: none; }
   .btn { height: 30px; padding: 0 12px; gap: 6px; font-size: 12px; }
 
   .header { height: 64px; padding: 20px; align-items: center; }
