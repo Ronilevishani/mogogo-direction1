@@ -39,7 +39,10 @@
   setBg('polo');
   for (let r = 0; r < 2; r++) C.forEach(([n, col, k, desc]) => {
     const c = document.createElement('article'); c.className = 'card'; if (r) c.setAttribute('aria-hidden', 'true');
-    c.innerHTML = `<h3><i style="color:${col}">●</i> ${n}</h3><img class="thumb" src="assets/card-${k}.jpg" alt="">${desc ? `<p class="desc">${desc}</p>` : ''}<a class="view" href="#" ${r ? 'tabindex="-1"' : ''}>View Collection</a>`;
+    c.style.setProperty('--c', col);
+    const L = [1, 3, 5].map(j => parseInt(col.substr(j, 2), 16) / 255).reduce((a, v, j) => a + v * [0.299, 0.587, 0.114][j], 0);
+    if (L < 0.55) c.classList.add('dark');
+    c.innerHTML = `<h3>${n}</h3><img class="thumb" src="assets/card-${k}.jpg" alt="">${desc ? `<p class="desc">${desc}</p>` : ''}<a class="view" href="#" ${r ? 'tabindex="-1"' : ''}>View Collection</a>`;
     c.addEventListener('mouseenter', () => setBg(k));
     c.addEventListener('click', () => { setBg(k); if (mobile()) $$('.card').forEach(x => x.classList.toggle('on', x === c)); });
     track.appendChild(c);
