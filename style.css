@@ -150,7 +150,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .sus-text .big { width: calc(1045 * var(--u)); font-family: var(--ev); font-weight: 300; font-size: calc(50 * var(--u)); line-height: 1.2; letter-spacing: -.05em; }
 .sus-text .small { width: calc(539 * var(--u)); margin: calc(35 * var(--u)) 0 calc(35 * var(--u)); font-size: calc(17 * var(--u)); line-height: 1.2; letter-spacing: -.01em; }
 .sus-img { position: absolute; object-fit: cover; will-change: transform, opacity; opacity: 0; scale: 1.08; filter: blur(8px); clip-path: inset(6% 6% 6% 6%);
-  transition: opacity 1.1s cubic-bezier(.22,1,.36,1), scale 1.6s cubic-bezier(.16,1,.3,1), filter 1.1s cubic-bezier(.22,1,.36,1), clip-path 1.4s cubic-bezier(.16,1,.3,1); }
+  transition: opacity 1.8s cubic-bezier(.25,.1,.25,1), scale 2.2s cubic-bezier(.16,1,.3,1), filter 1.8s cubic-bezier(.25,.1,.25,1), clip-path 2s cubic-bezier(.16,1,.3,1); }
 .sus-img.in { opacity: 1; scale: 1; filter: blur(0); clip-path: inset(0 0 0 0); }
 /* final positions from the 1080-high frame, anchored to the screen centre so they keep their distance from the text */
 .i1 { left: calc(273 * var(--u));  top: calc(50vh - 494 * var(--u));  width: calc(253 * var(--u)); height: calc(285 * var(--u)); }

@@ -117,10 +117,10 @@
      desktop follows the mouse, touch screens drift with the scroll; each image has its own depth */
   const enterY = susImgs.map(() => 0);
   // the images fade in together as soon as the section enters the screen (not tied to scroll progress)
-  susImgs.forEach((img, i) => { img.style.transitionDelay = (i * 0.12) + 's'; });
+  susImgs.forEach((img, i) => { img.style.transitionDelay = (0.25 + i * 0.08) + 's'; });
   new IntersectionObserver((entries, obs) => {
     if (entries.some(e => e.isIntersecting)) { susImgs.forEach(img => img.classList.add('in')); obs.disconnect(); }
-  }, { threshold: 0.35 }).observe($('#sustainability'));
+  }, { threshold: 0.85 }).observe($('#sustainability'));
   const depth = [[-10, -7], [12, -9], [-6, 10], [11, 11], [-8, 12]]; // px at the edge of the screen, per image (x, y)
   let susProgress = 0, tx = 0, ty = 0, cx = 0, cy = 0, susRaf = 0;
   const susEl = $('#sustainability');
