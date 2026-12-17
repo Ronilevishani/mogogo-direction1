@@ -75,7 +75,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* ---------- Section 2 ---------- */
 .s2 { position: relative; height: calc(2704 * var(--u)); background: var(--light); }
 .s2-item { position: absolute; }
-.px { overflow: hidden; }
+.px { overflow: hidden; position: relative; }
+/* colour bar along the bottom of each image, in its collection colour */
+.s2 .px::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(10 * var(--u)); background: var(--c); z-index: 1; }
 .s2-item { will-change: transform; }
 .px img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.14); will-change: transform; }
 .s2-clix    { left: calc(40 * var(--u));   top: calc(130 * var(--u));  width: calc(1143 * var(--u)); }
@@ -223,6 +225,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .s2-trolley .px { height: auto; aspect-ratio: 446 / 496; }
   .s2-canvas .px { height: auto; aspect-ratio: 678 / 642; }
   .s2-joint .px { height: auto; aspect-ratio: 911 / 805; }
+  .s2 .px::after { height: 6px; }
   .label { margin-top: 12px; font-size: 24px; line-height: 30px; }
   .arrow { width: 26px; height: 24px; }
   .s2-text .small { width: 80%; font-size: 15px; }
