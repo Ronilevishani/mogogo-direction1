@@ -105,9 +105,36 @@
     const progress = clamp((-wrap.getBoundingClientRect().top) / travel);
     susImgs.forEach((img, i) => {
       const t = ease(clamp((progress - i * 0.16) / 0.3));
-      img.style.transform = `translate3d(0, ${((1 - t) * vh * 1.1).toFixed(1)}px, 0)`;
+      enterY[i] = (1 - t) * vh * 1.1;
     });
+    susProgress = progress;
+    kickSus();
   }
+
+  /* gentle parallax in every direction for the sustainability images:
+     desktop follows the mouse, touch screens drift with the scroll; each image has its own depth */
+  const enterY = susImgs.map(() => innerHeight * 1.1);
+  const depth = [[-22, -16], [28, -20], [-10, 22], [24, 24], [-18, 28]]; // px at the edge of the screen, per image (x, y)
+  let susProgress = 0, tx = 0, ty = 0, cx = 0, cy = 0, susRaf = 0;
+  const susEl = $('#sustainability');
+  const susVisible = () => { const r = wrap.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+  addEventListener('mousemove', e => {
+    tx = (e.clientX / innerWidth) * 2 - 1;
+    ty = (e.clientY / innerHeight) * 2 - 1;
+    kickSus();
+  }, { passive: true });
+  function renderSus() {
+    susRaf = 0;
+    if (matchMedia('(hover: none)').matches) { tx = Math.sin(susProgress * Math.PI * 2) * 0.8; ty = Math.cos(susProgress * Math.PI * 2) * 0.8; }
+    cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+    const k = mobile() ? 0.5 : 1;
+    susImgs.forEach((img, i) => {
+      const x = cx * depth[i][0] * k, y = cy * depth[i][1] * k + enterY[i];
+      img.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
+    });
+    if (susVisible() && (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001)) kickSus();
+  }
+  function kickSus() { if (!susRaf && susEl) susRaf = requestAnimationFrame(renderSus); }
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);

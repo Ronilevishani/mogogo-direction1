@@ -144,7 +144,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* final positions from the 1080-high frame, anchored to the screen centre so they keep their distance from the text */
 .i1 { left: calc(273 * var(--u));  top: calc(50vh - 494 * var(--u));  width: calc(253 * var(--u)); height: calc(285 * var(--u)); }
 .i2 { left: calc(1259 * var(--u)); top: calc(50vh - 484 * var(--u));  width: calc(205 * var(--u)); height: calc(246 * var(--u)); }
-.i3 { left: 0;                     top: calc(50vh - 6 * var(--u));  width: calc(300 * var(--u)); height: calc(426 * var(--u)); }
+.i3 { left: calc(-10 * var(--u));                     top: calc(50vh - 6 * var(--u));  width: calc(300 * var(--u)); height: calc(426 * var(--u)); }
 .i4 { left: calc(1619 * var(--u)); top: calc(50vh - 31 * var(--u));  width: calc(327 * var(--u)); height: calc(368 * var(--u)); }
 .i5 { left: calc(812 * var(--u));  top: calc(50vh + 154 * var(--u));  width: calc(297 * var(--u)); height: calc(352 * var(--u)); }
 
