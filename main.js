@@ -128,7 +128,7 @@
   setCat(items[0]);
 
   /* ---------- Scroll: subtle parallax (≤10px) + sustainability images ---------- */
-  const pxImgs = $$('.px img');
+  const pxImgs = $$('.px img, .px video');
   const wrap = $('#sus-wrap'), susImgs = $$('.sus-img');
   const ease = t => 1 - Math.pow(1 - t, 3);
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));

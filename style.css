@@ -87,7 +87,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* colour bar along the bottom of each image, in its collection colour */
 .s2 .px::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(10 * var(--u)); background: var(--c); z-index: 1; }
 .s2-item { will-change: transform; }
-.px img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.14); will-change: transform; }
+.px img, .px video { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.14); will-change: transform; }
 .s2-clix    { left: calc(40 * var(--u));   top: calc(130 * var(--u));  width: calc(1143 * var(--u)); }
 .s2-clix .px { height: calc(717 * var(--u)); }
 .s2-trolley { left: calc(1434 * var(--u)); top: calc(130 * var(--u));  width: calc(446 * var(--u)); }
