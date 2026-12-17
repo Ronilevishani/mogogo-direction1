@@ -58,14 +58,17 @@
     ticking = false;
     const vh = innerHeight;
     // parallax: image moves up to 10px against the scroll, depending on its position in the viewport
+    // gentle vertical parallax: every image block drifts at its own speed, the photo inside drifts a little more
+    const k = mobile() ? 0.5 : 1;
     pxImgs.forEach((img, i) => {
-      const box = img.parentElement;
-      const r = box.parentElement.getBoundingClientRect();
-      const p = clamp(((r.top + r.height / 2) - vh / 2) / (vh / 2 + r.height / 2), -1, 1);
-      const dir = i % 2 ? -1 : 1;
-      // the image box itself moves up to 10px on the Y axis, the photo inside drifts the other way
-      box.style.transform = `translate3d(0, ${(p * 10 * dir).toFixed(2)}px, 0)`;
-      img.style.transform = `translate3d(0, ${(-p * 10 * dir).toFixed(2)}px, 0) scale(1.04)`;
+      const fig = img.closest('.s2-item');
+      const r = fig.getBoundingClientRect();
+      const top = r.top - (parseFloat(fig.dataset.py) || 0);
+      const p = clamp(((top + r.height / 2) - vh / 2) / (vh / 2 + r.height / 2), -1, 1);
+      const amp = [28, 48, 38, 32][i] * k;
+      const y = p * amp; fig.dataset.py = y;
+      fig.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+      img.style.transform = `translate3d(0, ${(p * 18 * k).toFixed(2)}px, 0) scale(1.1)`;
     });
     // sustainability: text is sticky, images scroll in one after another and lock into place
     const travel = vh * (mobile() ? 2.2 : 2.4);
