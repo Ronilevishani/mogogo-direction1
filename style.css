@@ -120,7 +120,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .cat-list { position: absolute; left: 0; top: calc(254 * var(--u)); width: calc(718 * var(--u)); }
 .cat-list li { display: flex; align-items: center; padding-left: calc(40 * var(--u)); height: calc(97 * var(--u)); margin: 0; position: relative; cursor: pointer;
   font-family: var(--ev); font-weight: 300; font-size: calc(50 * var(--u)); line-height: 1; letter-spacing: -.05em; color: var(--grey); transition: color .25s ease; }
-.cat-list li + li { border-top: 1px solid rgba(226,226,223,.6); }
+.cat-list li + li::before { content: ""; position: absolute; top: 0; left: calc(20 * var(--u)); right: calc(20 * var(--u)); border-top: 1px solid rgba(226,226,223,.6); }
 .cat-list li.active { color: #edefe1; }
 .cat-img { position: absolute; left: calc(1026 * var(--u)); top: calc(251 * var(--u)); width: calc(566 * var(--u)); height: calc(528 * var(--u)); }
 .cat-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s ease; }
@@ -217,6 +217,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .cat-vline { display: none; }
   .cat-list { position: static; width: auto; }
   .cat-list li { padding-left: 0; font-size: 30px; height: 62px; line-height: 62px; }
+  .cat-list li + li::before { left: 0; right: 0; }
 
   .cat-img { position: relative; left: 0; top: 0; width: 100%; height: auto; aspect-ratio: 566 / 528; margin-top: 30px; }
 
