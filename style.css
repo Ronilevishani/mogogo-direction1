@@ -58,8 +58,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .mega-coll { left: calc(741 * var(--u)); }
 .mega-line { position: absolute; left: calc(717 * var(--u)); top: calc(19 * var(--u)); height: calc(469 * var(--u)); width: 0; border-left: .5px solid var(--dark); }
 .mega-fig { position: absolute; left: calc(1202 * var(--u)); top: calc(27 * var(--u)); width: calc(678 * var(--u)); }
-.mega-img { height: calc(415 * var(--u)); overflow: hidden; }
-.mega-img img { width: 100%; height: 100%; object-fit: cover; }
+.mega-img { position: relative; height: calc(415 * var(--u)); overflow: hidden; }
+.mega-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s ease; }
+.mega-img img.on { opacity: 1; }
+/* sub-categories appear only while a category is hovered */
+.mega-types { opacity: 0; visibility: hidden; transform: translateX(calc(-8 * var(--u))); transition: opacity .25s ease, transform .25s ease, visibility 0s .25s; }
+.mega-types.show { opacity: 1; visibility: visible; transform: none; transition: opacity .25s ease, transform .25s ease, visibility 0s; }
 .mega-fig figcaption { margin-top: calc(15 * var(--u)); font-size: calc(17 * var(--u)); letter-spacing: -.01em; }
 
 .wordmark { position: absolute; left: calc(46 * var(--u)); top: calc(148 * var(--u)); width: calc(1827 * var(--u)); }

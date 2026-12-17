@@ -45,6 +45,31 @@
     track.appendChild(c);
   });
 
+  /* ---------- Mega menu: sub-categories on category hover, image follows hovered collection ---------- */
+  const types = $('#mega-types'), catLinks = $$('.mega-cat a');
+  let hideT;
+  const showTypes = a => { clearTimeout(hideT); types.classList.add('show'); catLinks.forEach(x => x.classList.toggle('u', x === a)); };
+  const hideTypes = () => { hideT = setTimeout(() => { types.classList.remove('show'); catLinks.forEach(x => x.classList.remove('u')); }, 120); };
+  catLinks.forEach(a => { a.addEventListener('mouseenter', () => showTypes(a)); a.addEventListener('focus', () => showTypes(a)); a.addEventListener('mouseleave', hideTypes); });
+  types.addEventListener('mouseenter', () => clearTimeout(hideT));
+  types.addEventListener('mouseleave', hideTypes);
+
+  const megaImg = $('#mega-img'), megaCap = $('#mega-cap'), defCap = megaCap.innerHTML;
+  const megaImgs = { default: $('img', megaImg) };
+  const keyOf = t => t.toLowerCase().replace(/[^a-z]/g, '');
+  C.forEach(([n, col, k]) => { const im = new Image(); im.src = `assets/card-${k}.jpg`; im.alt = ''; im.dataset.k = k; megaImg.appendChild(im); megaImgs[keyOf(n)] = im; im.dataset.col = col; im.dataset.name = n; });
+  const setMegaImg = key => {
+    const im = megaImgs[key] || megaImgs.default;
+    Object.values(megaImgs).forEach(x => x.classList.toggle('on', x === im));
+    megaCap.innerHTML = im === megaImgs.default ? defCap : `[ <span style="color:${im.dataset.col}">\u25CF</span> ${im.dataset.name} Collection ]`;
+  };
+  $$('.mega-coll a').forEach(a => {
+    const key = keyOf(a.textContent);
+    a.addEventListener('mouseenter', () => { setMegaImg(key); $$('.mega-coll a').forEach(x => x.classList.toggle('u', x === a)); });
+    a.addEventListener('focus', () => setMegaImg(key));
+  });
+  navwrap.addEventListener('mouseleave', () => { setMegaImg('default'); $$('.mega-coll a').forEach(x => x.classList.remove('u')); types.classList.remove('show'); catLinks.forEach(x => x.classList.remove('u')); });
+
   /* ---------- Categories: image follows hovered item ---------- */
   const catImg = $('#cat-img'), items = $$('#cat-list li');
   const imgs = {};
