@@ -189,7 +189,7 @@
       const r = fig.getBoundingClientRect();
       const top = r.top - (parseFloat(fig.dataset.py) || 0);
       const p = clamp(((top + r.height / 2) - vh / 2) / (vh / 2 + r.height / 2), -1, 1);
-      const amp = [56, 94, 75, 62][i] * k;
+      const amp = [66, 110, 88, 73][i] * k;
       const y = p * amp; fig.dataset.py = y;
       fig.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
       img.style.transform = `translate3d(0, ${(p * 32 * k).toFixed(2)}px, 0) scale(1.14)`;
