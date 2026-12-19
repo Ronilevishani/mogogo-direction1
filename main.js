@@ -25,7 +25,7 @@
     ['CANVAS', '#ecb64d', 'canvas', 'Side tables and stations with a soft, crafted look, made to sit easily in lobbies, lounges and suites.'],
     ['CLIX', '#377760', 'clix', 'Modular shelving that clicks together in minutes, shaping buffets and displays around any space.'],
     ['POLO', '#602f43', 'polo', 'Elegant and practical, the Polo Collection\u2019s unique folding buffet table sets up, moves, and stores with ease.'],
-    ['SHEILD', '#91a95b', 'sheild', 'Protective covers and sneeze guards that keep food safe without hiding the presentation.'],
+    ['SHIELD', '#91a95b', 'sheild', 'Protective covers and sneeze guards that keep food safe without hiding the presentation.'],
     ['SYSTEM', '#b9975b', 'system', 'A modular base of frames and tops that builds into stations, bars and counters as the venue needs.'],
     ['ROLLIN\u2019', '#96332f', 'rollin', 'Mobile carts and trolleys that bring service to the guest, from breakfast to late-night bars.'],
     ['X-TRAY', '#d8b58a', 'xtray', 'Layered trays and risers that add height and rhythm to every buffet line.'],
