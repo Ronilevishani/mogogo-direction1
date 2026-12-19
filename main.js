@@ -193,14 +193,13 @@
   addEventListener('resize', onScroll);
   frame();
 
-  // Header: hides on scroll down from section 2 on, returns (with background) after a small scroll up.
+  // Header: hides on scroll down from section 2 on, returns after a small scroll up.
   {
     const hero = $('.hero'); let lastY = scrollY, upBy = 0;
     addEventListener('scroll', () => {
       const y = scrollY, d = y - lastY; lastY = y;
       upBy = d < 0 ? upBy - d : 0;
       const past = y > hero.offsetHeight - 10;
-      navwrap.classList.toggle('is-float', past);
       if (mega.classList.contains('open') || mega.classList.contains('is-open') || $('#menu-toggle')?.getAttribute('aria-expanded') === 'true') return;
       if (!past || upBy > 12) navwrap.classList.remove('is-hidden');
       else if (d > 0) navwrap.classList.add('is-hidden');
