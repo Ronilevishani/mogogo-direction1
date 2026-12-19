@@ -49,7 +49,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .icon-link::after { left: calc(23 * var(--u)); }
 .menu-toggle { display: none; }
 
-.mega { position: absolute; left: 0; right: 0; top: calc(110 * var(--u)); height: calc(508 * var(--u)); background: #e2e2dd; border-top: 1px solid rgba(60,60,56,.25);
+.mega { position: absolute; left: 0; right: 0; top: calc(110 * var(--u)); height: calc(508 * var(--u)); background: #e2e2dd; border: solid var(--dark); border-width: .5px 0; /* same line as .mega-line, as in Figma */
   opacity: 0; transform: translateY(calc(-12 * var(--u))); pointer-events: none; visibility: hidden; transition: opacity .3s ease-out, transform .3s ease-out, visibility 0s .3s; }
 .mega.open { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition: opacity .3s ease-out, transform .3s ease-out, visibility 0s; }
 .mega h3 { font-family: var(--ev); font-weight: 300; font-size: calc(30 * var(--u)); line-height: 1.2; letter-spacing: -.05em; margin-bottom: calc(30 * var(--u)); }
