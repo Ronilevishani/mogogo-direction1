@@ -5,6 +5,7 @@
 :root {
   --u: calc(100vw / 1920);
   --cu: var(--u);              /* collection-card unit */
+  --label: max(12px, calc(16 * var(--u))); /* one size for section titles and buttons, at every screen width */
   --dark: #3c3c38;
   --light: #e2e2df;
   --hover: #74746d;
@@ -24,8 +25,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 /* ---------- Buttons ---------- */
-.btn { display: inline-flex; align-items: center; gap: calc(6 * var(--u)); height: calc(30 * var(--u)); padding: 0 calc(12 * var(--u));
-  font-family: var(--ev); font-weight: 400; font-size: calc(12 * var(--u)); line-height: 1; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap;
+.btn { display: inline-flex; align-items: center; gap: .45em; height: 2.2em; padding: 0 .85em;
+  font-family: var(--ev); font-weight: 400; font-size: var(--label); line-height: 1; letter-spacing: -.02em; text-transform: uppercase; white-space: nowrap;
   transition: background-color .2s ease-out, color .2s ease-out; }
 .btn-dark { background: var(--dark); color: var(--light); }
 .btn-light { background: var(--light); color: var(--dark); }
@@ -104,7 +105,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* ---------- Section titles ---------- */
 .sec-title { position: absolute; left: calc(40 * var(--u)); top: calc(48 * var(--u)); z-index: 3;
-  font-family: var(--ev); font-weight: 400; font-size: calc(20 * var(--u)); line-height: 1.3; letter-spacing: -.02em; text-transform: uppercase; }
+  font-family: var(--ev); font-weight: 400; font-size: var(--label); line-height: 2.2; letter-spacing: -.02em; text-transform: uppercase; }
 .sec-title.light { color: var(--light); }
 .sec-btn { position: absolute; right: calc(40 * var(--u)); top: calc(48 * var(--u)); z-index: 3; }
 
@@ -153,7 +154,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* ---------- Sustainability (sticky) + footer over it ---------- */
 .sus-wrap { position: relative; height: calc(150vh + var(--foot-h)); }
 .sus { position: sticky; top: 0; height: 100vh; overflow: hidden; background: var(--light); }
-.sus-title { position: absolute; left: calc(39 * var(--u)); top: calc(33 * var(--u)); font-family: var(--av); font-weight: 500; font-size: calc(20 * var(--u)); line-height: 1.3; letter-spacing: -.02em; text-transform: uppercase; }
+.sus-title { position: absolute; left: calc(39 * var(--u)); top: calc(33 * var(--u)); font-family: var(--av); font-weight: 500; font-size: var(--label); line-height: 1.3; letter-spacing: -.02em; text-transform: uppercase; }
 .sus-text { position: absolute; left: 50%; top: calc(50vh - 40 * var(--u)); transform: translate(-50%, -50%); width: calc(1083 * var(--u)); text-align: center; display: flex; flex-direction: column; align-items: center; z-index: 2; }
 .sus-text .big { width: calc(1045 * var(--u)); font-family: var(--ev); font-weight: 300; font-size: calc(50 * var(--u)); line-height: 1.2; letter-spacing: -.05em; }
 .sus-text .small { width: calc(539 * var(--u)); margin: calc(35 * var(--u)) 0 calc(35 * var(--u)); font-size: calc(17 * var(--u)); line-height: 1.2; letter-spacing: -.01em; }
@@ -206,7 +207,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   :root { --u: 1px; --cu: .58px; --foot-h: auto; }
   .lines { white-space: normal; }
   .lb { display: none; }
-  .btn { height: 30px; padding: 0 12px; gap: 6px; font-size: 12px; }
+  :root { --label: 14px; }
 
   .header { height: 64px; padding: 20px; align-items: center; }
   .nav-left .nav-link, .nav-right { display: none; }
@@ -244,7 +245,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .s2-text .small { width: 80%; font-size: 15px; }
   .s2-text .big { font-size: 26px; margin: 10px 0 24px; }
 
-  .sec-title { left: 20px; top: 28px; font-size: 15px; }
+  .sec-title { left: 20px; top: 24px; }
   .sec-btn { right: auto; left: 20px; top: 58px; }
 
   .coll { height: 570px; }
@@ -255,7 +256,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .cat-list { position: static; width: auto; }
   .cat-list li { padding-left: 0; font-size: 30px; height: 62px; line-height: 62px; }
   .cat-list li + li { margin-top: 0; }
-  .cat .sec-title { left: 20px; top: 28px; }
+  .cat .sec-title { left: 20px; top: 24px; }
   .cat .sec-btn { top: 58px; }
   .cat-list li + li::before { left: 0; right: 0; top: 0; }
 
@@ -263,7 +264,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
   .sus-wrap { height: calc(150svh + 100svh); }
   .sus { height: 100svh; }
-  .sus-title { left: 20px; top: 24px; font-size: 15px; }
+  .sus-title { left: 20px; top: 24px; }
   .sus-text { width: calc(100% - 40px); top: 46%; }
   .sus-text .big { width: 100%; font-size: 26px; }
   .sus-text .small { width: 90%; font-size: 14px; margin: 22px 0 22px; }
