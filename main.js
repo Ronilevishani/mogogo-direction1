@@ -95,12 +95,28 @@
   };
   const typesUl = types.querySelector('ul');
   const fillTypes = a => { typesUl.innerHTML = ''; (SUB[a.textContent.trim()] || []).forEach(t => { const li = document.createElement('li'), l = document.createElement('a'); l.href = '#'; l.textContent = t; l.addEventListener('mouseenter', () => showSub(t)); l.addEventListener('focus', () => showSub(t)); li.append(l); typesUl.append(li); }); };
-  let hideT;
-  const showTypes = a => { clearTimeout(hideT); clearSub(); fillTypes(a); types.classList.add('show'); catLinks.forEach(x => x.classList.toggle('u', x === a)); };
-  const hideTypes = () => { hideT = setTimeout(() => { clearSub(); types.classList.remove('show'); catLinks.forEach(x => x.classList.remove('u')); }, 120); };
-  catLinks.forEach(a => { a.addEventListener('mouseenter', () => showTypes(a)); a.addEventListener('focus', () => showTypes(a)); a.addEventListener('mouseleave', hideTypes); });
-  types.addEventListener('mouseenter', () => clearTimeout(hideT));
-  types.addEventListener('mouseleave', hideTypes);
+  // The list stays open until another category is chosen, the collections are entered, or the menu closes.
+  const showTypes = a => { clearTimeout(aimT); clearSub(); fillTypes(a); types.classList.add('show'); catLinks.forEach(x => x.classList.toggle('u', x === a)); };
+  const hideTypes = () => { clearTimeout(aimT); clearSub(); types.classList.remove('show'); catLinks.forEach(x => x.classList.remove('u')); };
+  // On the way to the list the mouse may cross other categories: while it is heading right, don't switch.
+  let aimT, trail = [];
+  // keeps the last 140ms of movement plus the point just before it, so a flick from rest has a direction too
+  const track140 = e => { const t = performance.now(); trail.push([t, e.clientX, e.clientY]); while (trail.length > 2 && t - trail[1][0] > 140) trail.shift(); };
+  mega.addEventListener('mousemove', track140);
+  const aiming = () => {
+    const m = trail; if (m.length < 2 || performance.now() - m[m.length - 1][0] > 140) return false;
+    const dx = m[m.length - 1][1] - m[0][1], dy = Math.abs(m[m.length - 1][2] - m[0][2]);
+    return dx > 2 && dx > dy * .35;
+  };
+  const enterCat = a => {
+    clearTimeout(aimT);
+    if (a.classList.contains('u')) return;
+    if (types.classList.contains('show') && aiming()) aimT = setTimeout(() => enterCat(a), 120);
+    else showTypes(a);
+  };
+  catLinks.forEach(a => { a.addEventListener('mouseenter', e => { track140(e); enterCat(a); }); a.addEventListener('focus', () => showTypes(a)); a.addEventListener('mouseleave', () => clearTimeout(aimT)); });
+  types.addEventListener('mouseenter', () => clearTimeout(aimT));
+  $('.mega-coll').addEventListener('mouseenter', hideTypes);
 
   const megaImg = $('#mega-img'), megaCap = $('#mega-cap'), defCap = megaCap.innerHTML;
   const megaImgs = { default: $('img', megaImg) };
