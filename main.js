@@ -94,10 +94,10 @@
     'Bar': ['Mobile Bars & Back Bars', 'Cocktail Stations', 'Champagne & Wine', 'Ice Bins', 'Bar Tables'],
   };
   const typesUl = types.querySelector('ul');
-  const fillTypes = a => { typesUl.innerHTML = ''; (SUB[a.textContent.trim()] || []).forEach(t => { const li = document.createElement('li'), l = document.createElement('a'); l.href = '#'; l.textContent = t; li.append(l); typesUl.append(li); }); };
+  const fillTypes = a => { typesUl.innerHTML = ''; (SUB[a.textContent.trim()] || []).forEach(t => { const li = document.createElement('li'), l = document.createElement('a'); l.href = '#'; l.textContent = t; l.addEventListener('mouseenter', () => showSub(t)); l.addEventListener('focus', () => showSub(t)); li.append(l); typesUl.append(li); }); };
   let hideT;
-  const showTypes = a => { clearTimeout(hideT); fillTypes(a); types.classList.add('show'); catLinks.forEach(x => x.classList.toggle('u', x === a)); };
-  const hideTypes = () => { hideT = setTimeout(() => { types.classList.remove('show'); catLinks.forEach(x => x.classList.remove('u')); }, 120); };
+  const showTypes = a => { clearTimeout(hideT); clearSub(); fillTypes(a); types.classList.add('show'); catLinks.forEach(x => x.classList.toggle('u', x === a)); };
+  const hideTypes = () => { hideT = setTimeout(() => { clearSub(); types.classList.remove('show'); catLinks.forEach(x => x.classList.remove('u')); }, 120); };
   catLinks.forEach(a => { a.addEventListener('mouseenter', () => showTypes(a)); a.addEventListener('focus', () => showTypes(a)); a.addEventListener('mouseleave', hideTypes); });
   types.addEventListener('mouseenter', () => clearTimeout(hideT));
   types.addEventListener('mouseleave', hideTypes);
@@ -108,10 +108,39 @@
   C.forEach(([n, col, k]) => { const im = new Image(); im.src = `assets/card-${k}.jpg`; im.alt = ''; im.dataset.k = k; megaImg.appendChild(im); megaImgs[keyOf(n)] = im; im.dataset.col = col; im.dataset.name = n; });
   const setMegaImg = key => {
     const im = megaImgs[key] || megaImgs.default;
-    Object.values(megaImgs).forEach(x => x.classList.toggle('on', x === im));
+    subOn = null;
+    $$('img', megaImg).forEach(x => x.classList.toggle('on', x === im));
     megaCap.innerHTML = im === megaImgs.default ? defCap : `[ ${im.dataset.name} Collection ]`;
     megaImg.style.setProperty('--mc', im === megaImgs.default ? '#ecb64d' : im.dataset.col);
   };
+
+  // image of each sub-category; same frame, only the photo and caption change
+  const SUB_IMG = {
+    'Buffet Tables': 'sub-buffet-tables', 'Buffet Stations': 'card-moby', 'Live Cooking Stations': 'sub-live-cooking', 'Coffee Stations': 'sus-5',
+    'Dessert Stations': 'sub-dessert-stations', 'Bars & Back Bars': 'card-canvas', 'Beverage Stations': 'sub-beverage', 'Gelato Carts': 'sub-gelato',
+    'Cocktail Carts': 'card-xtray', 'Welcome Stations': 'sub-welcome', 'Coffee Corner': 'sub-coffee-corner', 'Grab & Go': 'sub-grab-go',
+    'Service Carts': 'sub-service-cart', 'Snack Station': 'cat-cruise', 'Mini Buffet': 'sub-mini-buffet', 'Room Service Cart': 'card-rollin',
+    'Butler Cart': 'sub-butler', 'Trays & Raisers': 'sub-trays', 'Dessert Display': 'sus-3', 'Beverage Service': 'sub-beverage',
+    'Mobile Bars & Back Bars': 'card-canvas', 'Cocktail Stations': 'sub-cocktail-station', 'Champagne & Wine': 'card-grabit', 'Ice Bins': 'sub-ice-bins', 'Bar Tables': 'card-clix',
+  };
+  const subImgs = {};
+  let subOn = null; // the sub-category being shown, if any
+  const loadSubs = () => Object.values(SUB_IMG).forEach(f => { if (subImgs[f]) return; const im = new Image(); im.src = `assets/${f}.jpg`; im.alt = ''; megaImg.appendChild(im); subImgs[f] = im; });
+  prod.addEventListener('mouseenter', loadSubs, { once: true });
+  prod.addEventListener('focus', loadSubs, { once: true });
+  function showSub(t) {
+    loadSubs(); subOn = t;
+    $$('.mega-coll a').forEach(x => x.classList.remove('u'));
+    const im = subImgs[SUB_IMG[t]];
+    im.decode().catch(() => {}).then(() => {
+      if (subOn !== t) return;
+      $$('img', megaImg).forEach(x => x.classList.toggle('on', x === im));
+      megaCap.textContent = `[ ${t} ]`;
+      megaImg.style.setProperty('--mc', '#ecb64d');
+    });
+  }
+  function clearSub() { if (subOn) setMegaImg('default'); }
+
   $$('.mega-coll a').forEach(a => {
     const key = keyOf(a.textContent);
     a.addEventListener('mouseenter', () => { setMegaImg(key); $$('.mega-coll a').forEach(x => x.classList.toggle('u', x === a)); });
